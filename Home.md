@@ -1,8 +1,12 @@
 Requirements & Design Document
+
 Introduction
+
 This document outlines the requirements, design, and development plan for the IE Bank backend application. The backend serves as the core API to handle CRUD operations for account management, including the addition of a new "country" field to improve the system's usability and data accuracy. This backend will be integrated with a PostgreSQL database and deployed on Azure for UAT and production environments using GitHub Actions.
 
+
 General System Description
+
 The backend of IE Bank provides a RESTful API interface that supports CRUD operations for accounts. It interacts with a PostgreSQL database for data persistence and allows the web application to perform actions such as:
 
 Create an account with fields: name, balance, and country.
