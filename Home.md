@@ -35,6 +35,7 @@ GET /accounts: Retrieve all existing accounts.
 GET /accounts/[account_id]: Retrieve a specific account by its ID.
 PUT /accounts/[account_id]: Update the details of an account.
 DELETE /accounts/[account_id]: Delete an account by its ID.
+
 Non-functional Requirements
 Performance: All API responses must be processed within 500ms.
 Scalability: The backend must support at least 100 concurrent connections.
@@ -42,6 +43,8 @@ Security: HTTPS must be used for all communication between the front end and bac
 Security
 Environment variables are used to manage sensitive data like database credentials.
 Database access is restricted to trusted services through firewall rules.
+
+
 Availability and Reliability
 Ensure 99.9% uptime during UAT and production phases.
 All deployments must be automated through GitHub Actions to avoid manual intervention.
@@ -49,6 +52,8 @@ Recoverability
 Configure daily backups on the PostgreSQL server to ensure data recovery.
 Business Continuity
 UAT and Production environments must be identical to ensure smooth failover if one environment goes down.
+
+
 Cost Management
 Utilize Azure monitoring tools to track the resource usage and cost.
 System Maintenance and Support
