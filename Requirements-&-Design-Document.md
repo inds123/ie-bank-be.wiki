@@ -29,12 +29,16 @@ Constraints
 Deployment to UAT and Production must follow GitHub’s branch protection rules.
 The PostgreSQL instance must comply with cost limitations and resource policies set by the course requirements.
 Some functionality may require adjustment to match UAT standards before final production deployment.
+
 Software Requirements
+
 Functional Requirements
-Home Page Endpoint:
+
+Home Page Endpoint
+
 A home page must display a welcome message when users access the root URL (/).
 
-Account Management API:
+Account Management API
 
 POST /accounts: Create a new account with the fields: name, balance, and country.
 GET /accounts: Retrieve all existing accounts.
@@ -43,6 +47,7 @@ PUT /accounts/[account_id]: Update the details of an account.
 DELETE /accounts/[account_id]: Delete an account by its ID.
 
 Non-functional Requirements
+
 Performance: All API responses must be processed within 500ms.
 Scalability: The backend must support at least 100 concurrent connections.
 Security: HTTPS must be used for all communication between the front end and backend.
@@ -66,21 +71,27 @@ Cost Management
 Utilize Azure monitoring tools to track the resource usage and cost.
 System Maintenance and Support
 Maintenance windows will be defined for each environment to ensure smooth updates with minimal disruption.
+
 Software Modelling
+
 Use Case and Sequential Model
-Use Case:
+
+Use Case
 
 User creates an account: The user provides account details, including a new "country" field.
 User views accounts: The user retrieves all accounts or a specific account using the API.
-Sequence Model:
+
+Sequence Model
 
 User sends a POST request to /accounts.
 The backend validates the input and stores the data in the database.
 The user receives a confirmation response.
-Entity Relationship Diagram (ERD)
-Entities:
 
-Account:
+Entity Relationship Diagram (ERD)
+
+Entities
+
+Account
 id (Primary Key)
 name
 balance
