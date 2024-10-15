@@ -16,9 +16,11 @@ Delete an account by ID.
 This system supports scalability, security, and high availability for production use.
 
 System Context
+
 The backend API is the bridge between the IE Bank website (front end) and the PostgreSQL database. Users interact with the frontend, which sends requests to the backend API. The backend processes these requests and communicates with the database to store or retrieve the necessary information.
 
 Assumptions
+
 Public access to the database is temporarily enabled for UAT testing.
 The PostgreSQL server will have automatic backups configured.
 UAT and production environments will mirror each other in configuration for smoother deployments.
@@ -50,6 +52,7 @@ Database access is restricted to trusted services through firewall rules.
 
 
 Availability and Reliability
+
 Ensure 99.9% uptime during UAT and production phases.
 All deployments must be automated through GitHub Actions to avoid manual intervention.
 Recoverability
@@ -59,6 +62,7 @@ UAT and Production environments must be identical to ensure smooth failover if o
 
 
 Cost Management
+
 Utilize Azure monitoring tools to track the resource usage and cost.
 System Maintenance and Support
 Maintenance windows will be defined for each environment to ensure smooth updates with minimal disruption.
@@ -84,8 +88,11 @@ country
 Data Flow Diagram (DFD)
 User → Web App → Backend API → Database (for data storage)
 Backend API ↔ Database (for data retrieval or update)
+
 Design
+
 Infrastructure Architecture Design
+
 Database: PostgreSQL on Azure with UAT and Production instances.
 Backend Hosting: Azure Web App.
 CI/CD: Automated deployments using GitHub Actions.
@@ -93,21 +100,29 @@ GUI Mockups
 Since this is a backend system, the focus will be on API testing. However, the frontend web application will show account information based on the API responses.
 
 Environments Design
+
 Development: Local environment for development and initial testing.
 UAT: Azure environment for testing by stakeholders.
 Production: Final environment where the backend will go live.
+
 Release Strategy
+
 GitHub Feature Workflow:
 All new features are developed in feature branches.
 Once complete, feature branches are merged into develop.
 Pull requests are used to merge from develop to main.
 Deployments to UAT are triggered by merges into develop.
 Production deployment happens on merges into main.
+
 Software Quality Assurance (SQA)
+
 Test Plan
+
 Unit Tests: Validate individual functions, such as account creation and retrieval.
 Functional Tests: Test end-to-end functionality of CRUD operations.
 Integration Tests: Ensure seamless communication between the backend and PostgreSQL database.
 User Acceptance Testing (UAT): Validate that the system meets stakeholder expectations.
+
 Conclusion
+
 This backend system for IE Bank provides robust CRUD functionality for managing accounts. With the addition of a "country" field, the system enhances usability and ensures better data handling. Deployment to UAT ensures that stakeholders can test the application before it goes live in production. GitHub Actions automate the deployment process to UAT and production, following best DevOps practices.
